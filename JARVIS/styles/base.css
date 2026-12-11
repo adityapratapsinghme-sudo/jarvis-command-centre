@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Base Reset & Editorial Typography Rules
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  background:
+    radial-gradient(
+      900px 620px at 56% 48%,
+      rgba(26, 48, 70, 0.16) 0%,
+      rgba(9, 14, 21, 0.4) 48%,
+      transparent 76%
+    ),
+    linear-gradient(180deg, #05070a 0%, #070a0f 100%);
+  overflow-x: hidden;
+}
+
+button,
+input,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Technical micro-labels — monospace strictly scoped to telemetry & codes */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.71875rem; /* 11.5px */
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.mono-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.tabular-sans {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Provenance badges — concise, restrained, non-neon */
+.provenance-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--radius-sharp);
+  border: 1px solid transparent;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.provenance-tag::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.provenance-tag[data-kind='LIVE'] {
+  color: var(--signal-live);
+  background: var(--signal-live-bg);
+  border-color: rgba(88, 185, 152, 0.22);
+}
+
+.provenance-tag[data-kind='SIM'] {
+  color: var(--signal-sim);
+  background: var(--signal-sim-bg);
+  border-color: rgba(204, 160, 89, 0.22);
+}
+
+.provenance-tag[data-kind='LOCAL'] {
+  color: var(--signal-local);
+  background: var(--signal-local-bg);
+  border-color: rgba(125, 166, 204, 0.22);
+}
+
+.provenance-tag[data-kind='N/A'] {
+  color: var(--ink-muted);
+  background: rgba(86, 100, 117, 0.08);
+  border-color: rgba(86, 100, 117, 0.22);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 198, 228, 0.14);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 198, 228, 0.26);
+}
+
+.noscript-notice {
+  padding: 2rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
